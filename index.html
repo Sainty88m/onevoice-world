@@ -17,13 +17,19 @@
 .bubble .trans{color:#9fd8a8;font-size:15px;margin-top:6px}
 .langs{color:#8ea0c2;padding:26px 16px 10px;line-height:2;font-size:16px}
 footer{color:#63769c;padding:28px 16px 40px;font-size:14px;line-height:1.6}
+
+.card{max-width:560px;margin:28px auto;background:#0d1b33;border:1px solid #274a7c;border-radius:20px;padding:24px 20px;text-align:left}
+.card h2{text-align:center;margin:0 0 8px;font-size:28px}.card p{color:#b9c6e2;line-height:1.5;text-align:center}
+label{display:block;font-weight:700;margin:14px 0 6px}input,select,textarea{width:100%;padding:13px;border-radius:12px;border:1px solid #35598a;background:#081426;color:#fff;font-size:16px}
+button.btn{border:0;cursor:pointer;width:100%}.demo-out{background:#13233f;border-radius:14px;padding:16px;margin-top:14px;min-height:64px;line-height:1.6}
+.chips{text-align:center}.chip{display:inline-block;margin:4px;padding:8px 12px;border:1px solid #35598a;border-radius:999px;background:#13233f;color:#fff;cursor:pointer}
 </style></head><body>
 <div class="hero">
 <h1>One<span>Voice</span></h1>
 <p class="tag">Speak your language.<br>The world understands.</p>
 <p class="sub">A social platform connecting people from all over the world — no matter what language they speak. You talk like home. They hear it in theirs. No language wall between us anymore.</p>
-<a class="btn" href="mailto:onevoice.world.waitlist@gmail.com?subject=OneVoice%20Waitlist&body=My%20name%3A%0AMy%20country%3A%0AMy%20language%3A%0A">Join the waitlist 🌎</a>
-<p class="note">Early days: this button opens an email for now — a real signup form is next. We are not collecting data on this page yet.</p>
+<a class="btn" href="#waitlist">Join the waitlist 🌎</a>
+<p class="note">Fill the form below — it opens a ready-to-send email. This page saves nothing yet.</p>
 </div>
 
 <div class="chat">
@@ -33,6 +39,53 @@ footer{color:#63769c;padding:28px 16px 40px;font-size:14px;line-height:1.6}
 <div class="bubble"><div class="who">🇪🇬 مصر · العربية</div><div class="orig" dir="rtl">السلام عليكم يا صديقي</div><div class="trans">→ Peace be upon you, my friend.</div></div>
 <div class="bubble"><div class="who">🇺🇸 USA · English</div><div class="orig">No language wall. Just people.</div><div class="trans">→ Pa gen miray lang. Se moun sèlman. · Không có bức tường ngôn ngữ. Chỉ có con người.</div></div>
 </div>
+
+
+<div class="card" id="waitlist">
+<h2>Join the waitlist 🌎</h2>
+<p>Honest early-days form: tapping Send opens your email app with everything filled in. Nothing is saved on this page — you press send in your email.</p>
+<form id="waitForm">
+<label>Your name</label><input id="wname" required autocomplete="name" placeholder="Your name">
+<label>Your country</label><input id="wcountry" required placeholder="Haiti, Vietnam, USA...">
+<label>Your language</label><input id="wlang" required placeholder="Kreyòl, Tiếng Việt, English...">
+<label>Your email</label><input id="wemail" type="email" required autocomplete="email" placeholder="you@example.com">
+<button class="btn" type="submit">Send my waitlist email 🌎</button>
+</form>
+<p class="note">Provisional inbox: onevoice.world.waitlist@gmail.com</p>
+</div>
+
+<div class="card" id="demo">
+<h2>Try the translation demo 💬</h2>
+<p>Demo only — small built-in dictionary, works offline on this page. The real OneVoice will translate anything, live.</p>
+<div class="chips">
+<button class="chip" data-phrase="hello">hello</button><button class="chip" data-phrase="thank you">thank you</button><button class="chip" data-phrase="I love peace">I love peace</button><button class="chip" data-phrase="welcome to our family">welcome to our family</button><button class="chip" data-phrase="we are all brothers and sisters">we are all brothers and sisters</button><button class="chip" data-phrase="no language wall, just people">no language wall, just people</button><button class="chip" data-phrase="how are you my friend">how are you my friend</button>
+</div>
+<label>Type a phrase (English, demo phrases above work best)</label>
+<textarea id="demoText" rows="2" placeholder="hello"></textarea>
+<label>Show it in</label>
+<select id="demoLang"><option value="ht">🇭🇹 Kreyòl</option><option value="vi">🇻🇳 Tiếng Việt</option><option value="es">🇪🇸 Español</option><option value="en">🇺🇸 English</option></select>
+<button class="btn" id="demoBtn" type="button">Translate demo →</button>
+<div class="demo-out" id="demoOut">Pick a phrase above, then tap Translate.</div>
+</div>
+<script>
+document.getElementById('waitForm').addEventListener('submit',function(e){e.preventDefault();
+var body='My name: '+document.getElementById('wname').value+'\nMy country: '+document.getElementById('wcountry').value+'\nMy language: '+document.getElementById('wlang').value+'\nMy email: '+document.getElementById('wemail').value+'\n\nI want to join OneVoice — no language wall.';
+window.location.href='mailto:onevoice.world.waitlist@gmail.com?subject='+encodeURIComponent('OneVoice Waitlist')+'&body='+encodeURIComponent(body);});
+var D={
+'hello':{ht:'Bonjou!',vi:'Xin chào!',es:'¡Hola!',en:'Hello!'},
+'thank you':{ht:'Mèsi anpil!',vi:'Cảm ơn bạn rất nhiều!',es:'¡Muchas gracias!',en:'Thank you very much!'},
+'i love peace':{ht:'Mwen renmen lapè.',vi:'Tôi yêu hòa bình.',es:'Amo la paz.',en:'I love peace.'},
+'welcome to our family':{ht:'Byenveni nan fanmi nou.',vi:'Chào mừng bạn đến với gia đình chúng tôi.',es:'Bienvenido a nuestra familia.',en:'Welcome to our family.'},
+'we are all brothers and sisters':{ht:'Nou tout se frè ak sè.',vi:'Tất cả chúng ta đều là anh chị em.',es:'Todos somos hermanos y hermanas.',en:'We are all brothers and sisters.'},
+'no language wall, just people':{ht:'Pa gen miray lang. Se moun sèlman.',vi:'Không có bức tường ngôn ngữ. Chỉ có con người.',es:'Sin muro de idioma. Solo personas.',en:'No language wall. Just people.'},
+'how are you my friend':{ht:'Kijan ou ye, zanmi mwen?',vi:'Bạn khỏe không, bạn của tôi?',es:'¿Cómo estás, amigo mío?',en:'How are you, my friend?'}
+};
+function norm(s){return s.trim().toLowerCase().replace(/[.!?]+$/,'');}
+function translate(){var t=norm(document.getElementById('demoText').value);var lang=document.getElementById('demoLang').value;var out=document.getElementById('demoOut');
+if(D[t]){out.textContent='→ '+D[t][lang];}else{out.textContent='Demo dictionary does not know that phrase yet. Try one of the phrases above — the real OneVoice will translate anything.';}}
+document.getElementById('demoBtn').addEventListener('click',translate);
+document.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){document.getElementById('demoText').value=c.dataset.phrase;translate();});});
+</script>
 
 <div class="langs">Kreyòl · Tiếng Việt · English · Español · العربية · Français · 中文 · Português · हिन्दी · Kiswahili · + every language on Earth</div>
 <footer>OneVoice — name provisional, Gerthon's verdict pending.<br>Built by Gerthon + Sainty. A soldier and his AI, connecting the world. 🌎</footer>
